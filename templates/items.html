@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Browse Rental Items</h2>
+    </div>
+
+    <!-- Search + Category Filter -->
+    <form method="GET" class="row g-2 mb-4">
+
+        <div class="col-md-5">
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                class="form-control"
+                placeholder="Search items..."
+            >
+        </div>
+
+        <div class="col-md-4">
+            <select name="category" class="form-select">
+                <option value="">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Vehicles">Vehicles</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Books">Books</option>
+                <option value="Sports">Sports</option>
+                <option value="Tools">Tools</option>
+                <option value="Others">Others</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100">
+                🔍 Search
+            </button>
+        </div>
+
+    </form>
+
+    <div class="row">
+
+        {% for row in items %}
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card h-100">
+
+                {% if row.images %}
+                <img
+                    src="{{ url_for('static', filename='uploads/' + row.images[0]) }}"
+                    class="card-img-top"
+                    style="height:220px;object-fit:cover;"
+                >
+                {% else %}
+                <img
+                    src="{{ url_for('static', filename='images/no-image.png') }}"
+                    class="card-img-top"
+                    style="height:220px;object-fit:cover;"
+                >
+                {% endif %}
+
+                <div class="card-body">
+
+                    <span class="badge bg-success mb-2">
+                        AI Verified ✅
+                    </span>
+
+                    <h5>{{ row.item.item_name }}</h5>
+
+                    <p class="text-muted">
+                        {{ row.item.category }}
+                    </p>
+
+                    <p>
+                        {{ row.item.description }}
+                    </p>
+
+                    <h4 class="text-primary">
+                        ₹{{ row.item.price }}
+                    </h4>
+
+                </div>
+
+                <div class="card-footer bg-white">
+
+                    <a
+                        href="/booking/{{ row.item.id }}"
+                        class="btn btn-success w-100 mb-2"
+                    >
+                        Rent Now
+                    </a>
+
+                    <a
+                        href="/wishlist/add/{{ row.item.id }}"
+                        class="btn btn-outline-danger w-100 mb-2"
+                    >
+                        ❤️ Add to Wishlist
+                    </a>
+
+                    <a
+                        href="/review/{{ row.item.id }}"
+                        class="btn btn-outline-warning w-100"
+                    >
+                        ⭐ Reviews
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <hr class="my-5">
+
+    <h3>🤖 Recommended For You</h3>
+
+    <div class="row">
+
+        {% for item in recommended %}
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card p-3">
+
+                <h5>{{ item.item_name }}</h5>
+
+                <p>{{ item.category }}</p>
+
+                <h4 class="text-primary">
+                    ₹{{ item.price }}
+                </h4>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

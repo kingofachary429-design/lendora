@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="mb-4">🚚 Live Delivery Tracking</h2>
+
+    <div
+        id="map"
+        style="height:500px; width:100%; border-radius:15px;">
+    </div>
+
+</div>
+
+<script>
+
+function initMap() {
+
+    const map = new google.maps.Map(
+        document.getElementById("map"),
+        {
+            zoom: 11,
+            center: {
+                lat: 17.3850,
+                lng: 78.4867
+            }
+        }
+    );
+
+    {% if partners %}
+
+        {% for p in partners %}
+
+        {% if p.lat is not none and p.lng is not none %}
+
+        new google.maps.Marker({
+            position: {
+                lat: {{ p.lat }},
+                lng: {{ p.lng }}
+            },
+            map: map,
+            title: {{ p.name|tojson }}
+        });
+
+        {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+
+}
+
+</script>
+
+<script
+    async
+    defer
+    src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap">
+</script>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<h2 class="mb-4">
+
+❤️ My Wishlist
+
+</h2>
+
+<div class="row">
+
+{% for item in items %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card">
+
+<div class="card-body">
+
+<h5>{{ item.item_name }}</h5>
+
+<p>{{ item.description }}</p>
+
+<h4 class="text-primary">
+
+₹{{ item.price }}
+
+</h4>
+
+<a href="/booking"
+class="btn btn-success w-100">
+
+Book Now
+
+</a>
+
+<a href="/wishlist/remove/{{ item.id }}"
+class="btn btn-outline-danger w-100 mt-2">
+
+Remove
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

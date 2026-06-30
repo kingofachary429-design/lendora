@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-6">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<div class="text-center mb-4">
+
+<h2>Create Your Account 🚀</h2>
+
+<p class="text-muted">
+Join LENDORA and start renting or listing items.
+</p>
+
+</div>
+
+<form method="POST" action="/signup">
+
+<div class="mb-3">
+
+<label class="form-label">Full Name</label>
+
+<input
+type="text"
+name="name"
+class="form-control"
+placeholder="Enter your full name"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Email</label>
+
+<input
+type="email"
+name="email"
+class="form-control"
+placeholder="Enter your email"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Mobile Number</label>
+
+<input
+type="tel"
+name="mobile"
+class="form-control"
+placeholder="Enter mobile number"
+maxlength="10"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Password</label>
+
+<input
+type="password"
+name="password"
+class="form-control"
+placeholder="Create a strong password"
+required>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Aadhaar Number</label>
+
+<input
+type="text"
+name="aadhaar"
+class="form-control"
+maxlength="12"
+placeholder="12-digit Aadhaar">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">PAN Number</label>
+
+<input
+type="text"
+name="pan"
+class="form-control"
+placeholder="ABCDE1234F">
+
+</div>
+
+</div>
+
+<div class="form-check mb-4">
+
+<input
+class="form-check-input"
+type="checkbox"
+required>
+
+<label class="form-check-label">
+
+I agree to the Terms & Conditions and Privacy Policy.
+
+</label>
+
+</div>
+
+<div class="d-grid">
+
+<button
+type="submit"
+class="btn btn-primary btn-lg">
+
+Create Account
+
+</button>
+
+</div>
+
+<div class="text-center mt-4">
+
+Already have an account?
+
+<a href="/login">
+
+Login
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

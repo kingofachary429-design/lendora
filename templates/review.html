@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<h2>⭐ Ratings & Reviews</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label>Rating</label>
+
+<select
+name="rating"
+class="form-select"
+required>
+
+<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="2">⭐⭐</option>
+<option value="1">⭐</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Review</label>
+
+<textarea
+name="review"
+rows="4"
+class="form-control"
+placeholder="Write your experience..."
+required></textarea>
+
+</div>
+
+<button
+class="btn btn-primary">
+
+Submit Review
+
+</button>
+
+</form>
+
+<hr>
+
+{% for review in reviews %}
+
+<div class="card mb-3">
+
+<div class="card-body">
+
+<h5>{{ review.user_name }}</h5>
+
+<p>
+
+Rating:
+{{ "⭐" * review.rating }}
+
+</p>
+
+<p>
+
+{{ review.review }}
+
+</p>
+
+<small class="text-muted">
+
+{{ review.created_at }}
+
+</small>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

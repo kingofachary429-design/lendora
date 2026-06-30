@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-7">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-center mb-4">
+Book Your Rental
+</h2>
+
+<form method="POST" action="/booking">
+
+<div class="mb-3">
+
+<label class="form-label">Username</label>
+
+<input
+type="text"
+name="username"
+class="form-control"
+value="{{ session.user_name }}"
+readonly>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Item Name</label>
+
+<input
+type="text"
+name="item_name"
+class="form-control"
+placeholder="Enter Item Name"
+required>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">From Date</label>
+
+<input
+type="date"
+name="from_date"
+class="form-control"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">To Date</label>
+
+<input
+type="date"
+name="to_date"
+class="form-control"
+required>
+
+</div>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">Total Amount (₹)</label>
+
+<input
+type="number"
+name="amount"
+class="form-control"
+placeholder="Enter Total Amount"
+required>
+
+</div>
+
+<div class="d-grid">
+
+<button
+type="submit"
+class="btn btn-success btn-lg">
+
+Confirm Booking
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

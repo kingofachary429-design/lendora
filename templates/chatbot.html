@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="card">
+
+<div class="card-body">
+
+<h2>LENDORA AI Assistant 🤖</h2>
+
+<div id="chat" style="height:400px;overflow:auto;"></div>
+
+<input
+id="question"
+class="form-control mt-3"
+placeholder="Ask anything...">
+
+<button
+onclick="sendMessage()"
+class="btn btn-primary mt-3">
+
+Send
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+async function sendMessage(){
+
+const question=document.getElementById("question").value;
+
+const response=await fetch("/chatbot",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+question
+})
+
+});
+
+const data=await response.json();
+
+document.getElementById("chat").innerHTML+=`
+
+<p><b>You:</b> ${question}</p>
+
+<p><b>AI:</b> ${data.answer}</p>
+
+<hr>
+
+`;
+
+}
+
+</script>
+
+{% endblock %}

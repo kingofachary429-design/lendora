@@ -1,0 +1,43 @@
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<button id="pay-btn" class="btn btn-success">
+Pay Securely
+</button>
+
+<script>
+
+var options = {
+
+key: "{{ key }}",
+
+amount: "{{ order.amount }}",
+
+currency: "INR",
+
+name: "LENDORA",
+
+description: "Rental Payment",
+
+order_id: "{{ order.id }}",
+
+handler: function(response){
+
+alert("Payment Successful");
+
+window.location="/booking_history";
+
+}
+
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById("pay-btn").onclick=function(e){
+
+rzp.open();
+
+e.preventDefault();
+
+}
+
+</script>

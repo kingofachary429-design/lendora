@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="mb-4 text-center">
+Upload Rental Item
+</h2>
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+
+<div class="mb-3">
+
+<label class="form-label">
+Item Name
+</label>
+
+<input
+type="text"
+name="item_name"
+class="form-control"
+placeholder="Enter Item Name"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+Category
+</label>
+
+<select
+name="category"
+class="form-select"
+required>
+
+<option value="">Select Category</option>
+
+<option>Electronics</option>
+
+<option>Vehicles</option>
+
+<option>Furniture</option>
+
+<option>Fashion</option>
+
+<option>Books</option>
+
+<option>Sports</option>
+
+<option>Tools</option>
+
+<option>Others</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+Rental Price (₹ / Day)
+</label>
+
+<input
+type="number"
+name="price"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+Description
+</label>
+
+<textarea
+name="description"
+class="form-control"
+rows="4"
+placeholder="Describe your product..."
+required></textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+Upload Images
+</label>
+
+<input
+type="file"
+name="images"
+class="form-control"
+multiple
+accept="image/*">
+
+</div>
+
+<div class="d-grid">
+
+<button
+class="btn btn-primary btn-lg">
+
+Upload Item
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
